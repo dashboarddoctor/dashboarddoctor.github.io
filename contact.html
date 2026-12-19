@@ -1,480 +1,212 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact - Dashboard Doctor</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: #f8f9fa;
-        }
-
-        header {
-            background: #1a1a1a;
-            color: white;
-            padding: 1rem 2rem;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
-
-        .header-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: #4a9eff;
-            text-decoration: none;
-        }
-
-        nav {
-            display: flex;
-            align-items: center;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: white;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: #4a9eff;
-        }
-
-        .menu-toggle {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 0.5rem;
-        }
-
-        .menu-toggle span {
-            width: 25px;
-            height: 3px;
-            background: white;
-            margin: 3px 0;
-            transition: 0.3s;
-            border-radius: 3px;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 3rem auto;
-            padding: 0 2rem;
-        }
-
-        h1 {
-            color: #1e3c72;
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            text-align: center;
-        }
-
-        .intro {
-            text-align: center;
-            font-size: 1.1rem;
-            color: #666;
-            margin-bottom: 3rem;
-        }
-
-        .contact-card {
-            background: white;
-            border-radius: 10px;
-            padding: 3rem;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-            color: #333;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 0.75rem;
-            border: 2px solid #e0e0e0;
-            border-radius: 5px;
-            font-size: 1rem;
-            font-family: inherit;
-            transition: border-color 0.3s;
-        }
-
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: #4a9eff;
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        .submit-btn {
-            background: #4a9eff;
-            color: white;
-            padding: 1rem 2.5rem;
-            border: none;
-            border-radius: 5px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            cursor: pointer;
-            width: 100%;
-            transition: background 0.3s;
-        }
-
-        .submit-btn:hover {
-            background: #357abd;
-        }
-
-        .submit-btn:disabled {
-            background: #ccc;
-            cursor: not-allowed;
-        }
-
-        .contact-info {
-            margin-top: 3rem;
-            padding-top: 2rem;
-            border-top: 2px solid #e0e0e0;
-            text-align: center;
-        }
-
-        .contact-info h2 {
-            color: #1e3c72;
-            margin-bottom: 1rem;
-        }
-
-        .contact-info p {
-            font-size: 1.1rem;
-            color: #666;
-            margin: 0.5rem 0;
-        }
-
-        .social-section {
-            background: white;
-            border-radius: 10px;
-            padding: 3rem;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            margin-top: 3rem;
-        }
-
-        .social-section h2 {
-            color: #1e3c72;
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-
-        .social-icons {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .social-icon-link {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            text-decoration: none;
-            color: #333;
-            transition: transform 0.3s;
-        }
-
-        .social-icon-link:hover {
-            transform: translateY(-5px);
-        }
-
-        .social-icon-circle {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #4a9eff 0%, #357abd 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-
-        .social-icon-name {
-            font-weight: 600;
-            color: #1e3c72;
-        }
-
-        footer {
-            background: #1a1a1a;
-            color: white;
-            text-align: center;
-            padding: 2rem;
-            margin-top: 4rem;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .social-links a {
-            color: white;
-            font-size: 1.8rem;
-            transition: color 0.3s, transform 0.3s;
-            text-decoration: none;
-        }
-
-        .social-links a:hover {
-            color: #4a9eff;
-            transform: scale(1.1);
-        }
-
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: row;
-            }
-
-            .menu-toggle {
-                display: flex;
-            }
-
-            .nav-links {
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: #1a1a1a;
-                flex-direction: column;
-                padding: 1rem 2rem;
-                gap: 1rem;
-                display: none;
-                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            h1 {
-                font-size: 2rem;
-            }
-
-            .contact-card {
-                padding: 2rem 1.5rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us – Dashboard Doctor | Mobile Mechanic &amp; Auto Electrician, Broward &amp; Miami-Dade</title>
+<meta name="description" content="Contact Dashboard Doctor, a mobile mechanic and auto electrical specialist based in Hallandale Beach, FL, serving Broward and Miami-Dade.">
+<link rel="icon" href="assets/gauge.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .page-head { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+  .page-head h1 { font-size: 52px; line-height: 1.08; letter-spacing: -.02em; margin: 12px 0 14px; }
+  .page-head p { font-size: 19px; color: var(--muted); max-width: 640px; }
+  .main { padding: 56px 0 88px; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  form { background: var(--panel); border: 1px solid var(--teal-line); border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 18px; }
+  form h2 { font-size: 28px; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .full { grid-column: 1 / -1; }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
+  label .opt { color: var(--dim); font-weight: 400; }
+  input, textarea { min-height: 48px; background: var(--ground); border: 1px solid var(--line-2); border-radius: 10px; color: var(--text); padding: 10px 12px; font: inherit; font-size: 16px; }
+  textarea { min-height: 140px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--cyan); outline-offset: 1px; border-color: transparent; }
+  ::placeholder { color: #6F858E; }
+  .hint { font-size: 14px; color: var(--dim); }
+  .trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .submit { min-height: 52px; font-size: 17px; }
+  .submit[disabled] { opacity: .6; cursor: progress; }
+  .status { min-height: 24px; font-weight: 600; }
+  .status.ok { color: #4ADE80; } .status.err { color: #FF8A8D; }
+  aside { display: flex; flex-direction: column; gap: 20px; }
+  aside .card { padding: 24px; gap: 14px; }
+  aside .card h3 { font-size: 20px; }
+  aside .card p { color: var(--muted); }
+  .row { display: flex; gap: 14px; align-items: flex-start; }
+  .row svg { flex: none; margin-top: 2px; }
+  .row strong { display: block; font-size: 15px; }
+  .van { aspect-ratio: 4 / 3; border-radius: 16px; }
+  @media (max-width: 900px) {
+    .grid, .fields { grid-template-columns: minmax(0, 1fr); }
+    .page-head h1 { font-size: 38px; }
+    form { padding: 22px; }
+  }
+</style>
 </head>
 <body>
-    <header>
-        <div class="header-content">
-            <a href="index.html" class="logo">Dashboard Doctor</a>
-            <nav>
-                <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
-                <ul class="nav-links" id="navLinks">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="gallery.html">Gallery</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                </ul>
-            </nav>
-        </div>
-    </header>
 
-    <div class="container">
-        <h1>Get in Touch</h1>
-        <p class="intro">Need automotive electronic repair services? Fill out the form below and we'll get back to you as soon as possible.</p>
+<div class="topbar">
+  <div class="wrap">
+    <span>Mobile repairs at your home or work · Serving Broward &amp; Miami-Dade from Hallandale Beach, FL</span>
+    <span class="hide-sm">Text or call <a href="tel:+17813274362"><strong>781-327-4362</strong></a></span>
+  </div>
+</div>
 
-        <div class="contact-card">
-            <form id="contactForm">
-                <div class="form-group">
-                    <label for="name">Name *</label>
-                    <input type="text" id="name" name="name" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email *</label>
-                    <input type="email" id="email" name="email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Phone Number</label>
-                    <input type="tel" id="phone" name="phone">
-                </div>
-
-                <div class="form-group">
-                    <label for="vehicle">Vehicle Information (Year, Make, Model)</label>
-                    <input type="text" id="vehicle" name="vehicle" placeholder="e.g., 2018 Toyota Camry">
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Message *</label>
-                    <textarea id="message" name="message" required placeholder="Please describe the issue you're experiencing..."></textarea>
-                </div>
-
-                <button type="submit" class="submit-btn" id="submitBtn">Send Message</button>
-                <div id="formMessage" style="margin-top: 1rem; text-align: center; font-weight: 600;"></div>
-            </form>
-
-            <div class="contact-info">
-                <h2>Other Ways to Reach Us</h2>
-                <p><strong>Email:</strong> contact@dashboarddoctor.com</p>
-                <p><strong>Phone:</strong> 781-DASHDOC<br>(781-327-4362)</p>
-            </div>
-        </div>
-
-        <div class="social-section">
-            <h2>Check Out Our Social Media</h2>
-            <div class="social-icons">
-                <a href="https://www.facebook.com/profile.php?id=61586217464301" target="_blank" class="social-icon-link">
-                    <div class="social-icon-circle">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                        </svg>
-                    </div>
-                    <span class="social-icon-name">Facebook</span>
-                </a>
-                <a href="https://www.instagram.com/dashboard_doctor/" target="_blank" class="social-icon-link">
-                    <div class="social-icon-circle">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                        </svg>
-                    </div>
-                    <span class="social-icon-name">Instagram</span>
-                </a>
-                <a href="https://www.linkedin.com/company/dashboard-doctor/" target="_blank" class="social-icon-link">
-                    <div class="social-icon-circle">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                    </div>
-                    <span class="social-icon-name">LinkedIn</span>
-                </a>
-                <a href="https://www.youtube.com/@DashboardDoctor" target="_blank" class="social-icon-link">
-                    <div class="social-icon-circle">
-                        <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                        </svg>
-                    </div>
-                    <span class="social-icon-name">YouTube</span>
-                </a>
-            </div>
-        </div>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Dashboard Doctor home"><img src="assets/gauge.jpg" alt=""><span>Dashboard<br>Doctor<sup>™</sup></span></a>
+    <nav class="main-nav" id="mainNav" aria-label="Main">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#how">How it works</a>
+      <a href="about.html">About</a>
+      <a href="index.html#area">Service area</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+    <div class="head-actions">
+      <a class="btn btn-ghost" href="contact.html">Contact us</a>
+      <a class="btn btn-red" href="tel:+17813274362"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>781-327-4362</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mainNav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
+  </div>
+</header>
 
-    <footer>
-        <div class="social-links">
-            <a href="https://www.facebook.com/profile.php?id=61586217464301" target="_blank" aria-label="Facebook">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-                </svg>
-            </a>
-            <a href="https://www.instagram.com/dashboard_doctor/" target="_blank" aria-label="Instagram">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                </svg>
-            </a>
-            <a href="https://www.linkedin.com/company/dashboard-doctor/" target="_blank" aria-label="LinkedIn">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
-            </a>
-            <a href="https://www.youtube.com/@DashboardDoctor" target="_blank" aria-label="YouTube">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                </svg>
-            </a>
+<main>
+  <section class="page-head">
+    <div class="wrap">
+      <span class="eyebrow">Contact us</span>
+      <h1>Tell us what your car is doing.</h1>
+      <p>Send a request below, or call or text. Photos of warning lights help us help you faster.</p>
+    </div>
+  </section>
+
+  <section class="main">
+    <div class="wrap grid">
+      <form id="contactForm" novalidate>
+        <h2>Request a quote</h2>
+        <div class="fields">
+          <label>Name
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </label>
+          <label>Phone
+            <input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel">
+          </label>
+          <label class="full">Email
+            <input type="email" id="email" name="email" autocomplete="email">
+          </label>
+          <label class="full">Vehicle <span class="opt">(year, make and model)</span>
+            <input type="text" id="vehicle" name="vehicle" placeholder="e.g. 2016 Ford F-150">
+          </label>
+          <label class="full">What's going on?
+            <textarea id="message" name="message" required placeholder="Warning lights, noises, when it started, anything you've already tried..."></textarea>
+          </label>
         </div>
-        <p>&copy; 2026 Dashboard Doctor. All rights reserved.</p>
-    </footer>
+        <!-- Spam trap: hidden from people, bots fill it in -->
+        <div class="trap" aria-hidden="true">
+          <label>Website <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label>
+        </div>
+        <p class="hint">Name, a message, and a phone number or email so we can reach you.</p>
+        <button type="submit" class="btn btn-cyan submit" id="submitBtn">Send request</button>
+        <p class="status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
 
-    <script>
-        function toggleMenu() {
-            const navLinks = document.getElementById('navLinks');
-            navLinks.classList.toggle('active');
-        }
+      <aside>
+        <div class="card">
+          <h3>Other ways to reach us</h3>
+          <div class="row">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+            <div><strong>Call</strong><a href="tel:+17813274362">781-327-4362</a></div>
+          </div>
+          <div class="row">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div><strong>Text a photo of your dash</strong><a href="sms:+17813274362">781-327-4362</a></div>
+          </div>
+          <div class="row">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2EE6F6" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+            <div><strong>Email</strong><a href="mailto:contact@dashboarddoctor.com">contact@dashboarddoctor.com</a></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Where we work</h3>
+          <p>Based in Hallandale Beach, FL. We come to driveways, workplaces and parking lots across Broward and Miami-Dade counties.</p>
+        </div>
+        <img class="photo van" src="assets/van_hood.jpg" alt="Hood of the Dashboard Doctor van with the gauge logo">
+      </aside>
+    </div>
+  </section>
+</main>
 
-        // Close menu when clicking outside
-        document.addEventListener('click', function(event) {
-            const nav = document.querySelector('nav');
-            const navLinks = document.getElementById('navLinks');
-            if (!nav.contains(event.target) && navLinks.classList.contains('active')) {
-                navLinks.classList.remove('active');
-            }
-        });
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div><img class="footer-logo" src="assets/logo.jpg" alt="Dashboard Doctor"><span>Automotive Electronics Specialists</span></div>
+    <div><strong>Contact</strong><a href="tel:+17813274362">781-327-4362</a><a href="mailto:contact@dashboarddoctor.com">contact@dashboarddoctor.com</a><span>Hallandale Beach, FL</span></div>
+    <div><strong>Pages</strong><a href="index.html">Home</a><a href="about.html">About</a><a href="contact.html">Contact</a></div>
+    <div><strong>Follow</strong><a href="https://www.facebook.com/profile.php?id=61586217464301">Facebook</a><a href="https://www.instagram.com/dashboard_doctor/">Instagram</a><a href="https://www.youtube.com/@DashboardDoctor">YouTube</a><a href="https://www.linkedin.com/company/dashboard-doctor/">LinkedIn</a></div>
+  </div>
+  <div class="wrap copyright">© 2026 Dashboard Doctor™. All rights reserved.</div>
+</footer>
 
-        // Handle form submission
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const submitBtn = document.getElementById('submitBtn');
-            const formMessage = document.getElementById('formMessage');
-            
-            submitBtn.disabled = true;
-            submitBtn.textContent = 'Sending...';
-            formMessage.textContent = '';
-            
-            const formData = {
-                name: document.getElementById('name').value,
-                email: document.getElementById('email').value,
-                phone: document.getElementById('phone').value,
-                vehicle: document.getElementById('vehicle').value,
-                message: document.getElementById('message').value
-            };
-            
-            // Using your current deployment URL
-            fetch('https://script.google.com/macros/s/AKfycbz0i_EkkagOGxJktDWqoEGmuBvxeWUPyqklfYb1sOXbOs1VUpduQzkb3ll_wHM5_clg/exec', {
-                method: 'POST',
-                mode: 'no-cors',
-                headers: {
-                    'Content-Type': 'text/plain;charset=utf-8',
-                },
-                body: JSON.stringify(formData)
-            })
-            .then(function() {
-                formMessage.style.color = '#28a745';
-                formMessage.textContent = 'Thank you! Your message has been sent successfully.';
-                document.getElementById('contactForm').reset();
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Send Message';
-            })
-            .catch(function() {
-                formMessage.style.color = '#dc3545';
-                formMessage.textContent = 'Oops! Something went wrong. Please try again.';
-                submitBtn.disabled = false;
-                submitBtn.textContent = 'Send Message';
-            });
-        });
-    </script>
+<div class="mbar">
+  <a class="btn btn-red" href="tel:+17813274362">Call</a>
+  <a class="btn btn-cyan" href="sms:+17813274362">Text</a>
+</div>
+
+<script src="assets/site.js"></script>
+<script>
+  // Your Google Apps Script web app. If you ever create a NEW deployment
+  // (instead of editing the existing one), paste its /exec URL here.
+  const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz0i_EkkagOGxJktDWqoEGmuBvxeWUPyqklfYb1sOXbOs1VUpduQzkb3ll_wHM5_clg/exec';
+
+  const form = document.getElementById('contactForm');
+  const btn = document.getElementById('submitBtn');
+  const status = document.getElementById('formStatus');
+  const val = id => document.getElementById(id).value.trim();
+
+  function show(text, kind) {
+    status.textContent = text;
+    status.className = 'status ' + kind;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    const data = {
+      name: val('name'), phone: val('phone'), email: val('email'),
+      vehicle: val('vehicle'), message: val('message'), website: val('website')
+    };
+
+    if (!data.name) { show('Please enter your name.', 'err'); return document.getElementById('name').focus(); }
+    if (!data.phone && !data.email) { show('Please add a phone number or email so we can reach you.', 'err'); return document.getElementById('phone').focus(); }
+    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { show('That email address doesn\u2019t look right.', 'err'); return document.getElementById('email').focus(); }
+    if (!data.message) { show('Please tell us what\u2019s going on with the vehicle.', 'err'); return document.getElementById('message').focus(); }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending\u2026';
+    show('', '');
+
+    // Google Apps Script doesn't let the browser read its reply from another
+    // site, so the request is sent "no-cors": a network failure is the only
+    // error we can detect here. The script itself checks every field again.
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    })
+      .then(function () {
+        form.reset();
+        show('Thanks! Your request was sent. We\u2019ll get back to you soon.', 'ok');
+      })
+      .catch(function () {
+        show('Something went wrong sending your request. Please call or text 781-327-4362.', 'err');
+      })
+      .finally(function () {
+        btn.disabled = false;
+        btn.textContent = 'Send request';
+      });
+  });
+</script>
 </body>
 </html>
