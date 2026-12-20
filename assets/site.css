@@ -56,7 +56,9 @@ img { max-width: 100%; }
 .footer-grid > div { display: flex; flex-direction: column; gap: 8px; }
 .footer-grid strong { color: var(--text); }
 .footer-logo { height: 64px; width: auto; align-self: flex-start; }
-.copyright { margin-top: 32px; }
+.copyright { margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px 24px; }
+.copyright .legal-links { display: flex; gap: 20px; }
+.copyright .legal-links a { min-height: 32px; display: inline-flex; align-items: center; }
 .mbar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; gap: 8px; padding: 10px; background: var(--ground); border-top: 1px solid var(--line); }
 .mbar .btn { flex: 1; min-height: 48px; }
 
