@@ -24,6 +24,7 @@
   label .opt { color: var(--dim); font-weight: 400; }
   input, textarea { min-height: 48px; background: var(--ground); border: 1px solid var(--line-2); border-radius: 10px; color: var(--text); padding: 10px 12px; font: inherit; font-size: 16px; }
   textarea { min-height: 140px; resize: vertical; }
+  input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: #FF8A8D; }
   input:focus, textarea:focus { outline: 2px solid var(--cyan); outline-offset: 1px; border-color: transparent; }
   ::placeholder { color: #6F858E; }
   .hint { font-size: 14px; color: var(--dim); }
@@ -108,7 +109,7 @@
         <div class="trap" aria-hidden="true">
           <label>Website <input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></label>
         </div>
-        <p class="hint">Name, a message, and a phone number or email so we can reach you.</p>
+        <p class="hint">Name, a short description of the problem, and a full phone number (with area code) or an email so we can reach you.</p>
         <button type="submit" class="btn btn-cyan submit" id="submitBtn">Send request</button>
         <p class="status" id="formStatus" role="status" aria-live="polite"></p>
       </form>
@@ -155,6 +156,7 @@
 </div>
 
 <script src="assets/site.js"></script>
+<script src="assets/validate.js"></script>
 <script>
   // Your Google Apps Script web app. If you ever create a NEW deployment
   // (instead of editing the existing one), paste its /exec URL here.
@@ -177,10 +179,15 @@
       vehicle: val('vehicle'), message: val('message'), website: val('website')
     };
 
-    if (!data.name) { show('Please enter your name.', 'err'); return document.getElementById('name').focus(); }
-    if (!data.phone && !data.email) { show('Please add a phone number or email so we can reach you.', 'err'); return document.getElementById('phone').focus(); }
-    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { show('That email address doesn\u2019t look right.', 'err'); return document.getElementById('email').focus(); }
-    if (!data.message) { show('Please tell us what\u2019s going on with the vehicle.', 'err'); return document.getElementById('message').focus(); }
+    // Same checks the Google Apps Script runs (assets/validate.js)
+    form.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    const problem = DDValidate.check(data);
+    if (problem) {
+      const field = document.getElementById(problem.field);
+      field.setAttribute('aria-invalid', 'true');
+      show(problem.message, 'err');
+      return field.focus();
+    }
 
     btn.disabled = true;
     btn.textContent = 'Sending\u2026';
