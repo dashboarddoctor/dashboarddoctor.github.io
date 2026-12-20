@@ -27,20 +27,19 @@
   .map-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 48px; align-items: start; }
   .map-card { background: #071116; border: 1px solid var(--teal-line); border-radius: 20px; overflow: hidden; position: sticky; top: 100px; }
   .area-map { display: block; width: 100%; height: auto; }
-  .area-map .ring { fill: #2EE6F6; fill-opacity: .55; font: 600 10px Inter, sans-serif; }
-  .area-map .county { fill: #9FB3BB; font: 700 11px Inter, sans-serif; letter-spacing: .14em; }
-  .area-map .water { fill: #1F4C55; font: 700 13px Sora, sans-serif; letter-spacing: .3em; text-anchor: middle; }
-  .area-map .water.small { font-size: 9px; letter-spacing: .2em; }
-  .area-map .city { cursor: pointer; outline: none; }
-  .area-map .city circle { fill: #2EE6F6; stroke: #071116; stroke-width: 2; transition: r .15s; }
-  .area-map .city text { fill: #E8F1F4; font: 600 12px Inter, sans-serif; paint-order: stroke; stroke: #071116; stroke-width: 4px; stroke-linejoin: round; }
-  .area-map .city.on circle, .area-map .city:hover circle, .area-map .city:focus circle { r: 8; fill: #fff; }
-  .area-map .city.on text, .area-map .city:hover text, .area-map .city:focus text { fill: #2EE6F6; }
-  .area-map .base-label { fill: #fff; font: 700 14px Sora, sans-serif; paint-order: stroke; stroke: #071116; stroke-width: 4px; }
-  .area-map .base-sub { fill: #E5262B; font: 700 10px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; paint-order: stroke; stroke: #071116; stroke-width: 4px; }
-  .area-map .pulse { fill: #E5262B; transform-origin: center; transform-box: fill-box; animation: pulse 2.2s ease-out infinite; }
-  @keyframes pulse { from { transform: scale(1); opacity: .6; } to { transform: scale(3.2); opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { .area-map .pulse { animation: none; opacity: 0; } }
+  .area-map .m-city { fill: #E8F1F4; font: 600 13px Inter, sans-serif; paint-order: stroke; stroke: #071116; stroke-width: 4px; stroke-linejoin: round; }
+  .area-map .m-dot { fill: #2EE6F6; stroke: #071116; stroke-width: 1.5; }
+  .area-map .m-out { fill: #9FB3BB; }
+  .area-map .m-dot.m-out { fill: #5F7781; }
+  .area-map .m-county { fill: #9FB3BB; font: 700 11px Inter, sans-serif; letter-spacing: .16em; }
+  .area-map .m-note { fill: #5F7781; font: italic 500 13px Inter, sans-serif; }
+  .area-map .m-ocean { fill: #2A5A64; font: 700 13px Sora, sans-serif; letter-spacing: .3em; }
+  .area-map .m-home { fill: #FFFFFF; font: 700 14px Sora, sans-serif; }
+  .area-map .m-homesub { fill: #2EE6F6; font: 600 11px Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+  .area-map .m-scale { fill: #B5C7CE; font: 600 11px Inter, sans-serif; }
+  .area-map .m-pulse { transform-origin: center; transform-box: fill-box; animation: mapPulse 2.4s ease-out infinite; }
+  @keyframes mapPulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.2); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .area-map .m-pulse { animation: none; opacity: 0; } }
   .legend { display: flex; gap: 18px; flex-wrap: wrap; padding: 14px 18px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
   .area-copy { display: flex; flex-direction: column; gap: 28px; }
@@ -88,7 +87,41 @@
   </div>
 </section>
 <section class="section">
-  <div class="wrap" style="max-width: 860px">
+  <div class="wrap map-grid">
+    <figure class="map-card" style="margin: 0">
+      <svg class="area-map" viewBox="0 0 640 638" role="img" aria-labelledby="mapTitle mapDesc" xmlns="http://www.w3.org/2000/svg">
+  <title id="mapTitle">Dashboard Doctor service area</title>
+  <desc id="mapDesc">Map of Broward and Miami-Dade counties from Coral Springs and Pompano Beach down to Homestead, with our home base in Hallandale Beach.</desc>
+  <defs>
+    <linearGradient id="svcFill" x1="199" x2="270" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2EE6F6" stop-opacity="0"/><stop offset="1" stop-color="#2EE6F6" stop-opacity=".16"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#0F2229" stroke-width="1"/></pattern>
+    <clipPath id="gaugeClip"><circle cx="392.6" cy="269.2" r="17"/></clipPath>
+  </defs>
+  <rect width="640" height="638" fill="#071116"/>
+  <rect width="640" height="638" fill="url(#grid)"/>
+  <path d="M435.6 51.3L434.6 51.9L433.0 62.2L430.4 95.5L427.3 104.7L425.2 115.4L418.6 167.0L416.4 198.6L414.0 204.2L409.5 266.0L409.4 309.3L407.8 329.3L408.5 355.2L407.1 369.4L404.2 385.7L403.9 397.4L398.6 410.8L395.0 416.7L390.1 439.9L389.5 451.9L390.5 455.9L389.0 462.9L385.7 463.2L376.9 450.9L380.5 435.2L383.7 428.3L382.8 423.9L379.2 418.5L372.6 413.7L365.4 414.5L348.1 421.7L341.9 426.8L339.6 431.2L336.3 449.0L327.8 467.2L327.1 471.2L321.6 480.3L315.4 484.3L310.8 489.4L308.2 494.9L305.9 507.3L305.9 518.2L307.8 522.9L301.3 540.4L295.4 542.5L293.1 544.4L287.2 564.7L287.2 577.5L288.5 585.5L293.4 599.3L297.7 602.9L294.4 611.7L294.7 627.0L297.7 631.0L303.2 632.0L305.2 635.3L304.5 638.0L0.0 638.0L0.0 0.0L439.8 0.0L435.6 51.3ZM334.0 637.5L336.0 631.0L338.6 626.6L349.7 621.9L353.6 618.9L356.3 615.3L360.5 604.8L364.4 589.8L368.4 580.7L369.7 573.1L368.7 567.3L370.3 559.6L375.6 552.7L378.2 553.1L378.5 574.9L372.9 583.7L361.8 618.2L352.0 627.3L347.7 638.0L334.0 637.5Z" fill="#101B20" stroke="#1E2E35" stroke-width="1"/>
+  <path d="M408.5 355.2L407.1 369.4L404.2 385.7L403.9 397.4L398.6 410.8L395.0 416.7L390.1 439.9L389.5 451.9L390.5 455.9L389.0 462.9L385.7 463.2L376.9 450.9L380.5 435.2L383.7 428.3L382.8 423.9L379.2 418.5L372.6 413.7L365.4 414.5L348.1 421.7L341.9 426.8L339.6 431.2L336.3 449.0L327.8 467.2L327.1 471.2L321.6 480.3L315.4 484.3L310.8 489.4L308.2 494.9L305.9 507.3L305.9 518.2L307.8 522.9L301.3 540.4L295.4 542.5L293.1 544.4L287.2 564.7L287.2 577.5L288.5 585.5L293.4 599.3L297.7 602.9L294.4 611.7L294.7 627.0L297.7 631.0L303.2 632.0L305.2 635.3L304.5 638.0L198.6 638.0L198.6 52.7L310.7 52.5L389.6 56.6L419.4 56.6L420.3 59.8L423.8 57.4L425.4 58.7L426.0 60.9L433.2 60.7L430.4 95.5L427.3 104.7L425.2 115.4L418.6 167.0L416.4 198.6L414.0 204.2L409.5 266.0L409.4 309.3L407.8 329.3L408.5 355.2Z" fill="url(#svcFill)"/>
+  <path d="M408.5 355.2L407.1 369.4L404.2 385.7L403.9 397.4L398.6 410.8L395.0 416.7L390.1 439.9L389.5 451.9L390.5 455.9L389.0 462.9L385.7 463.2L376.9 450.9L380.5 435.2L383.7 428.3L382.8 423.9L379.2 418.5L372.6 413.7L365.4 414.5L348.1 421.7L341.9 426.8L339.6 431.2L336.3 449.0L327.8 467.2L327.1 471.2L321.6 480.3L315.4 484.3L310.8 489.4L308.2 494.9L305.9 507.3L305.9 518.2L307.8 522.9L301.3 540.4L295.4 542.5L293.1 544.4L287.2 564.7L287.2 577.5L288.5 585.5L293.4 599.3L297.7 602.9L294.4 611.7L294.7 627.0L297.7 631.0L303.2 632.0L305.2 635.3L304.5 638.0L198.6 638.0L198.6 638.0M433.2 60.7L433.2 60.7L433.0 62.2L430.4 95.5L427.3 104.7L425.2 115.4L418.6 167.0L416.4 198.6L415.6 200.6L414.3 203.4L414.0 204.2L412.5 225.0L409.5 266.0L409.5 272.9L409.4 309.3L407.8 329.3L408.5 355.2" fill="none" stroke="#2EE6F6" stroke-width="1.6" stroke-opacity=".85"/>
+  <path d="M320.7 275.5L311.6 275.7M311.6 275.7L311.7 284.2M311.7 284.2L294.2 284.0M294.2 284.0L231.5 284.1M231.5 284.1L198.6 284.1M409.5 272.9L409.3 272.9M409.3 272.9L406.1 273.3M406.1 273.3L400.6 273.5M400.6 273.5L400.6 273.1M400.6 273.1L396.0 273.2M396.0 273.2L395.3 273.3M395.3 273.3L338.3 274.9M338.3 274.9L320.7 275.5" fill="none" stroke="#3E5A63" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="132.4" y="220.8" class="m-county">BROWARD</text>
+  <text x="132.4" y="441.7" class="m-county">MIAMI-DADE</text>
+  <text x="66.2" y="319.0" class="m-note">Everglades</text>
+  <text x="551.7" y="515.3" class="m-ocean" text-anchor="middle">ATLANTIC</text><text x="551.7" y="533.3" class="m-ocean" text-anchor="middle">OCEAN</text>
+  <circle cx="403.4" cy="31.7" r="3.5" class="m-dot m-out"/><path d="M407.4 31.7L447.2 31.7" stroke="#2A3D45" stroke-width="1"/><text x="451.2" y="36.2" class="m-city m-out">Boca Raton</text><circle cx="405.6" cy="111.7" r="3.5" class="m-dot"/><path d="M409.6 111.7L435.9 111.7" stroke="#2A3D45" stroke-width="1"/><text x="439.9" y="116.2" class="m-city">Pompano Beach</text><circle cx="398.7" cy="182.6" r="3.5" class="m-dot"/><path d="M402.7 182.6L427.5 182.6" stroke="#2A3D45" stroke-width="1"/><text x="431.5" y="187.1" class="m-city">Fort Lauderdale</text><circle cx="392.0" cy="250.8" r="3.5" class="m-dot"/><path d="M396.0 250.8L420.6 228.8" stroke="#2A3D45" stroke-width="1"/><text x="424.6" y="233.3" class="m-city">Hollywood</text><circle cx="397.7" cy="284.3" r="3.5" class="m-dot"/><path d="M401.7 284.3L419.5 310.3" stroke="#2A3D45" stroke-width="1"/><text x="423.5" y="314.8" class="m-city">Aventura</text><circle cx="402.8" cy="386.1" r="3.5" class="m-dot"/><path d="M406.8 386.1L414.2 386.1" stroke="#2A3D45" stroke-width="1"/><text x="418.2" y="390.6" class="m-city">Miami Beach</text><circle cx="325.2" cy="91.3" r="3.5" class="m-dot"/><text x="317.2" y="95.8" class="m-city" text-anchor="end">Coral Springs</text><circle cx="346.5" cy="271.6" r="3.5" class="m-dot"/><text x="338.5" y="276.1" class="m-city" text-anchor="end">Miramar</text><circle cx="311.0" cy="252.9" r="3.5" class="m-dot"/><text x="303.0" y="257.4" class="m-city" text-anchor="end">Pembroke Pines</text><circle cx="339.0" cy="293.2" r="3.5" class="m-dot"/><text x="331.0" y="297.7" class="m-city" text-anchor="end">Miami Gardens</text><circle cx="321.0" cy="345.0" r="3.5" class="m-dot"/><text x="313.0" y="349.5" class="m-city" text-anchor="end">Hialeah</text><circle cx="368.7" cy="403.8" r="3.5" class="m-dot"/><text x="360.7" y="408.3" class="m-city" text-anchor="end">Miami</text><circle cx="299.4" cy="454.4" r="3.5" class="m-dot"/><text x="291.4" y="458.9" class="m-city" text-anchor="end">Kendall</text><circle cx="211.0" cy="583.6" r="3.5" class="m-dot"/><text x="203.0" y="588.1" class="m-city" text-anchor="end">Homestead</text>
+  <circle class="m-pulse" cx="392.6" cy="269.2" r="22" fill="none" stroke="#2EE6F6" stroke-width="2"/>
+  <circle cx="392.6" cy="269.2" r="21" fill="#060A0D" stroke="#2EE6F6" stroke-width="2.5"/>
+  <image href="favicon-96.png" x="375.6" y="252.2" width="34" height="34" clip-path="url(#gaugeClip)"/>
+  <path d="M414.6 269.2L435.5 269.2" stroke="#2EE6F6" stroke-width="1.5"/>
+  <rect x="435.5" y="247.2" width="148" height="44" rx="8" fill="#0D1418" stroke="#2EE6F6" stroke-width="1.5"/>
+  <text x="447.5" y="266.2" class="m-home">Hallandale Beach</text>
+  <text x="447.5" y="283.2" class="m-homesub">Home base</text>
+  <g transform="translate(24 608)"><path d="M0 0H88.7" stroke="#B5C7CE" stroke-width="2"/><path d="M0 -5V5M88.7 -5V5" stroke="#B5C7CE" stroke-width="2"/><text x="44.3" y="-10" class="m-scale" text-anchor="middle">10 miles</text></g>
+  <g transform="translate(34 40)"><path d="M0 -16L7 6L0 1L-7 6Z" fill="#B5C7CE"/><text x="0" y="24" class="m-scale" text-anchor="middle">N</text></g>
+</svg>
+      <div class="legend"><span><i style="background:#2EE6F6"></i>Cities we serve</span><span><i style="background:transparent;border:2px solid #2EE6F6"></i>Home base: Hallandale Beach</span><span><i style="background:rgba(46,230,246,.25)"></i>Service area</span></div>
+    </figure>
     <div class="area-copy">
       <div><span class="eyebrow">Where we work</span><h2 class="h2" style="margin-top: 12px">Cities we serve</h2></div>
       <div class="county-list"><h3>Broward County</h3><div class="chips"><span class="chip">Hallandale Beach</span><span class="chip">Hollywood</span><span class="chip">Dania Beach</span><span class="chip">Fort Lauderdale</span><span class="chip">Pembroke Pines</span><span class="chip">Miramar</span></div></div><div class="county-list"><h3>Miami-Dade County</h3><div class="chips"><span class="chip">Aventura</span><span class="chip">Sunny Isles Beach</span><span class="chip">North Miami Beach</span><span class="chip">Miami Gardens</span><span class="chip">Miami Beach</span><span class="chip">Miami</span></div></div>
