@@ -10,6 +10,49 @@ var DDValidate = (function () {
   var VOWELS = /[aeiouy]/i;
   var KEYBOARD_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm', '1234567890'];
 
+  /*
+   * Three-letter combinations that appear in real English, Spanish, French or
+   * Portuguese words (built from the 190,000 most common words of those
+   * languages). Grouped by their first two letters: "abacdeil..." means
+   * aba, abc, abd, abe, abi, abl... Keyboard mashing is full of combinations
+   * that never appear in real words, like "dfh", "fhs" and "hsd".
+   */
+  var COMMON3 = (function () {
+    var set = {};
+    'aaabcdhlmnprst ababcdehilnorsuy acacdehiklmnoqrstuy adabcdefghijlmnopqrstuvwy aeacdglmnorstuz afaefgilorstu agadeghilmnoprsu ahaehilmnorsu aiabcdefgijklmnopqrstuvxz ajaeijou akaehiklorstuy alabcdefghiklmnopqrstuvwyz amabcdehilmnoprsuwy anabcdefghijklmnoqrstuvxyz aoilnrstu apabcdehilnoprstuy aqu arabcdefghijklmnopqrstuvwxyz asabcdefghiklmnopqrstuwy atabcefhiklmnoprstuvwyz aubcdefgjklmnpqrstvxz avaeiorsuy awabdefhiklmnorsty axaeimot ayabcdefhilmnoprstuwy azacegilmnotuyz baabcdefghijklmnoprstuvwyz bbaeilosy bcaeosu bdeiou beabcdefghijklmnqrstuvwxyz bhaiou biabcdefgjklmnopqrstuvz bjeu blaeiouy bmaei bneo boabcdefghijklmnoprstuvwxyz bpao braeiouy bsaceioptu btaeilru buabcdefgijklmnorstyz bvei bwe byaeilnprstz caabcdefghijklmnoprstuvxyz ccaehiloru cdo ceabcdefghijlmnoprstuvwyz cfa cgir chabcdefhiklmnoprstuwy ciabcdefglmnoprstuvz ckabcdefhilmnoprstuwy claeiouy cmaou cnaeio coabcdefghijklmnopqrstuvwxyz cqu craeiouy csi ctaefilmorsu cuabcdefijlmnoprstvyz cyabclmnprst cze dabcdefghijklmnopqrstuvwyz dbaeiloru dcahou ddaehilorsy deabcdefghijklmnopqrstuvwxyz dfaeiou dgaeimsw dhaeiou diabcdefgjklmnopqrstuvxz djaeiou dlaeioy dmaeio dnaeiot doabcdefgijklmnoprstuvwxyz dpailor dqu draeiouy dsacehiklmoptw dtehor duabcdefgijklmnopqrstvz dvaeio dwaeio dyabceilmns eabcdfghiklmnoprstuvwz ebabceilorstuy ecacdehiklnoqrstuy edabcdefghilmnorstuwy eeabcdfghiklmnprstvwz efacefilorstu egaefghilmnorsuy ehaeilmoruy eiabcdfgjklmnorstvxz ejaeiou ekaeiklnos elabcdefghiklmnopqrstuvwy emabdeilmnopsuy enabcdefghijklmnopqrstuvwxyz eocdefgilmnprstuvw epacehiloprstuw equ erabcdefghijklmnopqrstuvwyz esabcdefghiklmnopqrstuvwy etabcefhilnorstuwyz eubcdefgiklmnprstvx evaeiorsuy ewabcdehilmnorsty exacehiopqtu eyabcdeilmnorsw ezaceioqsuz fabcdeghijklmnorstuvwxyz feabcdegilmnorstuvwyz ffaefilmorsuy fgah fiabcdefgjlmnoqrstvxz flaeiouy fma fne foabcdefgilmnorstuwxy fraeiouy fsht ftaehioswy fucdegijklmnrstz fyi gaabcdefgijlmnoprstuvwyz gbaio gdaeo geabcdefhilmnorstuvwyz gfi ggaeilorsy ghabeilnorstuw giabcdefglmnopqrstuvz glaeiouy gmaeo gnaeimosu goabcdegilmnoprstuvwyz gpi graeiouy gshltw gtahio guabcdeijlmnoprsty gwaeoy gyamnpr haabcdefghijklmnopqrstuvwyz hbaoru hcaor hdaior heabcdefgiklmnopqrstuvwxyz hfiou hga hhho hiabcdefghijklmnopqrstvz hkei hlaeioy hmaeiosu hnaeios hoabcdefgijklmnopqrstuvwy hpaio hraeiouy hschiot htacefhilmnorsuwy huabcdefgilmnprstvy hwaeio hyabdeglmprst iabcdefghijklmnopqrstuvz ibabeilorsuy icacehiklorstuy idabdegilmnorstuwy iebcdefgijklmnprstuvwz ifaefilorstuy igaeghilmnorstu ihaiou iieist ijaeiou ikaehikosu ilabcdefghiklmnoprstuvwy imabeilmnoprsuy inabcdefghijklmnopqrstuvwxyz ioabcdefghilmnprstuvwx ipabcehilmoprstu iqu irabcdefgiklmnoprstuvwy isabcdefghijklmnopqrstuy itabcefhiklmnorstuwyz iudlmnrs ivaeioruy iwai ixaeiot iya izaceimoquz jabcdfghijklmnprstuvwyz jeacdefhijlmnorstuw jiabcdeghlmnrst joabcdeghiklnorstuvy juabdegiklmnprstvz kabcdefghijklmnoprstuvwyz kbaeou kca kdao keabdefghilmnoprstuvwy kfaiou khaeiosu kiabcdefklmnoprsty kkaeio klaeiouy kmae knaeiou kobcdefhklmnoprstuvw kpaio kraeiouy ksabehimotu ktahio kubclmnprst kvi kwaeio kyalors laabcdefghijklmnopqrstuvwxyz lbaeiloruy lcaehiloru ldabcefhilmnorsuvwy leabcdefghijklmnopqrstuvwxyz lfaeiloprsu lgaeioru lhaeio liabcdefghjklmnopqrstuvxz lkaeilosy llabcdefhimnoprstuwy lmaeiosu lnaeu loabcdefghijklmnopqrstuvwxyz lpaehilost lqu lraeioy lsabcehiopst ltaehiorsuyz luabcdefgijklmnopqrstvxyz lvaeio lwaeioy lyabcdegilmnoprstwz lzao maabcdefghijklmnopqrstuvxyz mbaeilorsu mcacdefghiklmno meabcdefghijklmnoprstuwxyz mfo mhao miabcdefgjklmnoqrstuxyz mlaeiy mmaeimosuy mnaeio moabcdefghijklmnopqrstuvwxyz mpabefhilorstuy mraeio msabcehiotu mteor mucdefghijlmnrstz mve mwaeo myacelorst naabcdefghijklmnopqrstuvwyz nbaceiloruy ncaehiklorstuy ndabcdefghilmnoprstuwy neabcdefghijklmnopqrstuvwxyz nfaeiloru ngabdefhiklmnorstuwyz nhaeiou niabcdefghklmnopqrstuvxz njaeiou nkaefhilmnorsty nlaeioy nmaeiou nnaeiosuy noabcdefghijklmnoprstuvwxyz npaloru nqu nraeioy nsabcdefghiklmnopstuvwy ntacefhilmoprsuwyz nuabcdefgiklmnoprsty nvaeiou nwaeior nxi nyaeilmostuw nzaeioy oabcdfghklmnprstuvx obabceijlorstuvy ocacehiklorstuy odabcdefghilmoprsuwy oebcdfhilmnrstuvxy ofaefilorstu ogaeghilmnorsuy ohaeilnors oiabcdefglmnorstvx ojaeio okaceiklmosuy olabcdefghiklmnopstuvwyz omabcefilmnoprstuy onabcdefghijklmnopqrstuvwyz oobcdefghiklmnoprstuvz opacehiklmoprstuy oqu orabcdefghijklmnopqrstuvwyz osabcefghiklmnopqstuwy otabcehilmnoprstuwy ouabcdefghilmnpqrstvxz ovaeinosuy owabcdefghilmnoprsty oxabeiosy oyacdeilmnos ozaceioyz pabcdeghijklmnopqrstuvwyz pbeou pcahio pdao peacdefgijklmnopqrstuwyz pfiu pgr phaeiorstuy piabcdefgjklmnopqrstuvxz pkei plaeiouy pmaeo pneo poabcdegijklmnopqrstuvwxyz ppaeilorsuy praeiouy psacehiotuy ptaehiorsuy puabcdefgijklmnprstxyz pwa pyilr quaeior raabcdefghijklmnopqrstuvwxyz rbaeilorsuy rcaehilorstuy rdacehilmnorstuwy reabcdefghijklmnopqrstuvwxyz rfaeilorsu rgaehilnorsuy rhaeiouy riabcdefghijklmnopqrstuvxyz rjaeou rkabehilmnosuwy rladeiosuy rmabeilosuy rnabdefhilmostuwy roabcdefghijklmnopqrstuvwxyz rpaehilorstu rqu rraehiorsuy rsabcdehiklmopqstuy rtabcefhilmnorsuwyz ruabcdefghijklmnoprstvxyz rvaeiouy rwaehior rxi ryabdeilmnopst rzaeio saabcdefghijklmnopqrstuvwxyz sbaeioruy scaehilorsu sdaeio seabcdefghijklmnopqrstuvwxyz sfaeioru sgaeoru shabcefiklmnorstuwy siabcdefgklmnopqrstuvxz skaeiosuy slaeiouy smaeiosu snaeiotu soabcdefghiklmnoprstuvwyz spaehilnorsuy squ sraeiosu ssabefhilmnoprstuwy stabcefghilmnoprsuvwy suabcdefgijklmnoprstvyz svaei swaeio syclmnrs taabcdefghijklmnopqrstuvwxyz tbaeioru tcahlor tdo teabcdefghijklmnopqrstuvwxyz tfaeilou tgaeoru thabcdefghilmnoprstuwy tiabcdefghjklmnopqrstuvz tkai tlaeioy tmaeio tnaeiou toabcdefgijklmnopqrstuvwxyz tpaelo traeiouy tsabcehikmoptuwy ttaehilorsuy tuabcdefgilmnoprstvxy tvi twaeio tyaclmnprs tzaeim uabcdgijklmnprstuvwy ubabcdeghijlmoprstuvy ucacehiklorstu udadeghilorsuy ueabcdefghijlmnoprstuvyz ufaefilorst ugaeghilmnosu uha uiabcdefgjlmnoprstuvz ujaeio ukaehioru ulabcdefghiklmnopstuvyz umabefimnopsuv unabcdefghijklmnopqrstuvwyz uodimnrstuy upacdehiloprstuwy uqu urabcdefgiklmnopqrstuvy usabceghiklmnopqstu utabcdefghilmnoprstuwyz uum uvaeior uwa uxaeiotu uyaeo uzacegioz vabcdghijklmnopqrstuvyz veacdeghijlmnorstuxyz viabcdegiklmnoprstuvz vlao voacegiklmnoqrstuwy vraeio vsk vuelrs waabcdfghiklmnprstuvwxyz wbaeor wca wdeorsy weabdegilnrsty wfou whaeioy wicdefgklmnprstz wkeis wlaeisy wmae wnefhilpst wobklmnoru wraeiouy wsehkoprtw wtho www wycen xacdglmnorstuv xcaehiloru xecdilmnrs xfo xhaio xiabcdegilmnoqstvx xle xma xoenprstu xpaeiloru xqu xtaeioru xuaer xvi xxivx xydl yabcdghiklmnorstuwz ybaeoru ycaehklo ydaeior yeabcdelmnorstuz yfaiu ygaeimor yho yiens yke ylaeilouv ymabeimnop ynacdeginost yodfgklnrstu ypaehinorst yradeioru ysacefilmopst ytaehio yucdgklmnprs yvaei ywaeior yzae zabcdfghijklmnoprstw zbe zcalo zeabcdeilmnprst zgao zhaeo ziadeglmnoprsu zlei zmaeo zna zoabdeilmnoprstu zqu zra zte zuceklmnr zym zzaeiloy'.split(' ').forEach(function (g) {
+      for (var i = 2; i < g.length; i++) set[g.slice(0, 2) + g.charAt(i)] = 1;
+    });
+    return set;
+  })();
+
+  function fold(word) {
+    return word.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '');
+  }
+
+  /** Counts the letter triples in a word that real words never use. */
+  function rareTriples(word) {
+    var f = fold(word), total = 0, rare = 0;
+    for (var i = 0; i + 3 <= f.length; i++) { total++; if (!COMMON3[f.substr(i, 3)]) rare++; }
+    return { total: total, rare: rare };
+  }
+
+  /**
+   * True when most of the words in a text don't look like real words.
+   * One unusual name or model (Wojcik, Mazda) in a normal sentence is fine;
+   * a message made of strings like "sodifhdisofq wdfwe" is not.
+   */
+  function unreadable(text) {
+    var words = text.split(/[^A-Za-z\u00C0-\u024F]+/).filter(function (w) { return fold(w).length >= 4; });
+    if (!words.length) return false;
+    var odd = 0, total = 0, rare = 0;
+    words.forEach(function (w) {
+      var t = rareTriples(w);
+      total += t.total; rare += t.rare;
+      if (t.rare >= 2 && t.rare / t.total >= 0.3) odd++;
+    });
+    return odd / words.length > 0.5 || (rare >= 3 && rare / total >= 0.35);
+  }
+
   /** Ten-digit US/Canada number, optionally starting with 1. Returns the 10 digits or null. */
   function phoneDigits(raw) {
     var base = raw.replace(/\s*(ext|x)\.?\s*\d+$/i, '');       // drop an extension like "ext 12"
@@ -71,7 +114,8 @@ var DDValidate = (function () {
     if (!words.length) return true;
     var bad = words.filter(isGibberishWord).length;
     if (bad / words.length > (opts.maxBadShare || 0.34)) return true;
-    var letters = text.replace(/[^a-z]/gi, '');
+    // Leave out acronyms like ABS, TPMS and ECU: they have no vowels but are real.
+    var letters = text.replace(/\b[A-Z]{2,5}\b/g, '').replace(/[^a-z]/gi, '');
     if (letters.length >= 15) {
       var vowels = letters.replace(/[^aeiouy]/gi, '').length;
       if (vowels / letters.length < 0.2) return true;          // English is roughly 35-45% vowels
@@ -100,7 +144,8 @@ var DDValidate = (function () {
       return { field: 'email', message: 'That email address doesn\u2019t look right.' };
     }
 
-    if (vehicle && looksLikeGibberish(vehicle, { maxBadShare: 0.5 })) {
+    var vehicleWords = vehicle.split(/[^A-Za-z\u00C0-\u024F]+/).filter(function (w) { return fold(w).length >= 4; });
+    if (vehicle && (looksLikeGibberish(vehicle, { maxBadShare: 0.5 }) || (vehicleWords.length >= 2 && unreadable(vehicle)))) {
       return { field: 'vehicle', message: 'Please enter the year, make and model, for example 2016 Ford F-150.' };
     }
 
@@ -108,11 +153,13 @@ var DDValidate = (function () {
     if (message.replace(/[^a-z]/gi, '').length < 6 || message.split(/\s+/).length < 2) {
       return { field: 'message', message: 'Please describe the problem in a few words.' };
     }
-    if (looksLikeGibberish(message)) {
+    var msgWords = message.toLowerCase().split(/\s+/);
+    var oneWordRepeated = msgWords.every(function (w) { return w === msgWords[0]; });
+    if (looksLikeGibberish(message) || unreadable(message) || oneWordRepeated) {
       return { field: 'message', message: 'We couldn\u2019t read that message. Please describe the problem in plain words.' };
     }
     return null;
   }
 
-  return { check: check, phoneDigits: phoneDigits, looksLikeGibberish: looksLikeGibberish };
+  return { check: check, phoneDigits: phoneDigits, looksLikeGibberish: looksLikeGibberish, unreadable: unreadable };
 })();
